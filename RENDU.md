@@ -2,7 +2,7 @@
 
 > Complétez ce fichier au fil de l'atelier, puis faites un commit et un push (voir la section « Rendu » du README).
 
-**Nom / Prénom :**
+**Nom / Prénom : Killian Poulain - Obradovic Marko
 **Groupe :**
 
 ---
@@ -10,16 +10,16 @@
 ## Exercice 1 — Cluster
 
 1. Combien de nœuds affiche `kubectl get nodes` ? Quel est le rôle de chacun ?
-   >
+   >Il y en a trois dont un contrôle plane et deux workers
 2. Que montre `docker ps` ? Qu'est-ce qu'un « nœud » dans k3d, concrètement ?
-   >
+   >La liste de conteneujrs docker actifs sur la machine hote, ici on peut voir 3 conteneurs. Dans k3d, un noeud est un simple conteneurs docker qui exécute k3s
 
 ## Exercice 2 — Premier déploiement
 
 3. Quels objets Kubernetes ont été créés par `kubectl create deployment` ? (indice : `kubectl get all`)
-   >
+   >On à : pod/web-68d995574f-sqnnh, service/web, deployment.apps/web et replicaset.apps/web-68d995574f.
 4. Vous avez supprimé le pod `web-...` : que s'est-il passé, et pourquoi ?
-   >
+   >On a supprimer le pod et kubernetes en à recréé un directement pour maintenir le service disponible car on a pas créé un pod isolé mais un objet de deployement configurer par défault avec un état désiré de 1 répliqueur et le controller kubernetes surveille l'état réel du cluster et puisqu'il a vu 0 au lieu de 1 il à recréé un pod.
 
 ## Exercice 3 — Modifier un conteneur en direct
 
